@@ -1,0 +1,67 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: #fafafa; }
+body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-size: 12px; color: #1a1a1a; }
+
+#window { display: flex; flex-direction: column; height: 100vh; height: 100dvh; background: #fafafa; }
+
+/* ---------- title bar ---------- */
+#titlebar { flex: none; height: 37px; background: #cfe3e8; display: flex; align-items: flex-end; padding-left: 8px; }
+.tab { height: 32px; width: 238px; max-width: 60vw; background: #f1f7f8; border-radius: 7px 7px 0 0; display: flex; align-items: center; gap: 8px; padding: 0 12px; }
+.tabtitle { flex: 1; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: #666; flex: none; }
+.plus { align-self: center; margin-left: 10px; font-size: 18px; color: #333; line-height: 1; }
+.winctl { margin-left: auto; align-self: stretch; display: flex; }
+.winctl span { width: 46px; display: flex; align-items: center; justify-content: center; }
+
+/* ---------- menu bar + toolbar ---------- */
+#menubar { flex: none; height: 33px; background: #f1f7f8; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-bottom: 1px solid #e4eaec; }
+.menus { display: flex; gap: 6px; padding-left: 4px; }
+.menus span { padding: 6px 9px; font-size: 13px; }
+.tools, .rtools { display: flex; align-items: center; gap: 2px; }
+.rtools { justify-content: flex-end; padding-right: 14px; gap: 8px; }
+.t { display: inline-flex; align-items: center; gap: 4px; min-width: 28px; height: 26px; padding: 0 6px; justify-content: center; font-size: 13px; color: #222; }
+.t.b { font-weight: 700; font-size: 15px; }
+.t.it { font-style: italic; font-family: Georgia, serif; font-size: 15px; }
+.t.st { text-decoration: line-through; font-size: 15px; }
+.caret { width: 5px; height: 5px; border-right: 1.2px solid #444; border-bottom: 1.2px solid #444; transform: rotate(45deg) translate(-1px,-1px); display: inline-block; margin-left: 2px; }
+.avatar { width: 18px; height: 18px; border-radius: 50%; background: #c9d1d4; }
+
+/* ---------- editor ---------- */
+#editor { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; background: #fafafa; scrollbar-width: thin; scrollbar-color: #bdbdbd transparent; }
+#doc {
+  padding: 14px 14px 40px;
+  color: #000;
+  font-family: Consolas, "Lucida Console", "DejaVu Sans Mono", "Liberation Mono", Menlo, monospace;
+  font-size: 15px; line-height: 18px;
+}
+#doc p { margin: 0; white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere; }
+.gap { height: 18px; }
+#doc a { color: #000; text-decoration: underline; text-underline-offset: 2px; }
+#doc a:hover { background: #cce4f7; }
+
+/* ---------- galleries ---------- */
+.gallery { display: flex; gap: 18px; align-items: flex-start; margin: 18px -14px; padding: 0 14px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
+.gallery::-webkit-scrollbar { display: none; }
+.gallery img { display: block; flex: none; height: 380px; width: auto; cursor: zoom-in; }
+.gallery::after { content: ""; flex: none; width: 1px; }
+
+/* ---------- expanded image ---------- */
+#lightbox { position: fixed; inset: 0; z-index: 10; background: rgba(250,250,250,.98); display: flex; align-items: center; justify-content: center; cursor: zoom-out; padding: 14px; }
+#lightbox[hidden] { display: none; }
+
+#lightbox img { display: block; max-width: calc(100vw - 28px); max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); width: auto; height: auto; }
+
+/* ---------- status bar ---------- */
+#status { flex: none; height: 28px; background: #f3f3f3; border-top: 1px solid #e3e3e3; display: flex; align-items: center; font-size: 11.5px; color: #333; padding-left: 8px; }
+#status span { padding: 0 14px; white-space: nowrap; }
+#status .grow { flex: 1; text-align: left; border-left: 1px solid #ddd; margin-left: 0; padding-left: 14px; }
+#status #st-chars { border-left: 1px solid #ddd; }
+#status .hide-s, #status span:last-child { border-left: 1px solid #ddd; }
+
+@media (max-width: 800px) { .tools, .rtools { display: none; } #menubar { display: flex; } }
+@media (max-width: 600px) {
+  .gallery img { display: block; flex: none; height: 380px; width: auto; cursor: zoom-in; }
+  .hide-s { display: none; }
+  #status span { padding: 0 10px; }
+  .winctl span { width: 36px; }
+}
